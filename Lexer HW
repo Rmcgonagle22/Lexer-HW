@@ -1,0 +1,48 @@
+def readLexer():
+    lexer = "1   +234*5"
+    numbList = ["1","2","3","4","5","6","7","8","9","0"]
+    opperandList = ["+","-","*","/","(",")"]
+    tokenList = []
+
+
+    for i in range(lexer.__len__()):
+        item = lexer[i]
+
+        match item:
+            case "+":
+                tokenList.append(["+","Plus"])
+                print("It's a plus")
+            case "-":
+                tokenList.append(["-","Minus"])
+                print("It's a minus")
+            case "*":
+                tokenList.append(["*","Multiply"])
+                print("It's a multiply")
+            case "/":
+                tokenList.append(["/","Divide"])
+                print("It's a divide")
+            case "(":
+                tokenList.append(["(","LParentheses"])
+                print("It's a LB")
+            case ")":
+                tokenList.append([")","RParentheses"])
+                print("It's a RB")
+
+
+#Make it combime 234 into 1, currently seperatd.
+#check if previous item is number
+        for j in range(numbList.__len__()):
+            # print(j)
+            if item.__contains__(numbList[j]):
+                print("It's a number")
+                tokenList.append([item,"Numb"])
+
+
+        print(i)
+
+    print(lexer)
+    print(tokenList)
+
+
+if __name__ == '__main__':
+     readLexer()
